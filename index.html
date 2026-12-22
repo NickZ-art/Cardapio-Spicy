@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+q<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -429,7 +429,7 @@
       }
 
       const itemLines = selected.map(product =>
-        `• ${quantities[product.id]}x ${product.name} — ${brl(product.price * quantities[product.id]}`
+        `• ${quantities[product.id]}x ${product.name} — ${brl(product.price * quantities[product.id])}`
       );
 
       const message = [
@@ -462,66 +462,7 @@
   </script>
 </body>
 </html>
-<option>💵 Dinheiro</option>
-            <option>💳 Cartão</option>
-          </select>
-        </div>
-        <div>
-          <select id="entrega">
-            <option>🚚 Entrega</option>
-            <option>🏪 Retirada no local</option>
-          </select>
-        </div>
-        <div class="full">
-          <textarea id="obs" placeholder="📝 Observações (sem cebola, troco para, etc.)"></textarea>
-        </div>
-      </div>
-
-      <div class="summary">
-        <div>🔥 Total do Pedido</div>
-        <div class="total" id="total">R$ 0,00</div>
-      </div>
-
-      <button class="btn" onclick="enviarWhatsApp()">📲 Finalizar Pedido no WhatsApp</button>
-    </div>
-
-    <div class="footer">
-      ❤️ Obrigado por escolher a D&F Lanches • Feito com muito sabor 🔥
-    </div>
-  </div>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyAGkiEjcT0cJd0OGD_u392SJk2Nkn_8yL0",
-  authDomain: "df-lanches-pedidos.firebaseapp.com",
-  projectId: "df-lanches-pedidos",
-  storageBucket: "df-lanches-pedidos.firebasestorage.app",
-  messagingSenderId: "143793298127",
-  appId: "1:143793298127:web:13ccff816a3f3d8bb9b5ba"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-window.db = db;
-window.fbCollection = collection;
-window.fbAddDoc = addDoc;
-
-console.log("Firebase conectado!");
-</script>
-<script>const items = {
-  xtudo:{name:"🍔 X-Tudo",price:14.99,qty:0},
-  combo2:{name:"📦 Combo 2 Pessoas",price:35.99,qty:0},
-  combo3:{name:"📦 Combo 3 Pessoas",price:53.99,qty:0},
-  combo4:{name:"📦 Combo 4 Pessoas",price:70.99,qty:0},
-  macarrao:{name:"🍝 Macarrão na Chapa",price:16.99,qty:0},
-  cone:{name:"🍟 Batata no Cone",price:13.99,qty:0},
-  batata:{name:"🧀 Batata Cheddar Bacon",price:27.99,qty:0},
-  salg50:{name:"🥟 50 Mini Salgados",price:35.99,qty:0},
-  salg100:{name:"🥟 100 Mini Salgados",price:69.99,qty:0},
+,price:69.99,qty:0},
   vitamina:{name:"🍧 Vitamina de Açaí",price:10.99,qty:0},
   creme:{name:"🍨 Creme de Açaí",price:14.99,qty:0}
 };
