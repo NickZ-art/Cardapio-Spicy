@@ -1,4 +1,4 @@
-q<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -459,109 +459,6 @@ q<!DOCTYPE html>
     document.getElementById("send-order").addEventListener("click", sendOrder);
     renderMenu();
     updateSummary();
-  </script>
-</body>
-</html>
-,price:69.99,qty:0},
-  vitamina:{name:"🍧 Vitamina de Açaí",price:10.99,qty:0},
-  creme:{name:"🍨 Creme de Açaí",price:14.99,qty:0}
-};
-    function formatBR(v){
-      return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-    }
-
-    function updateTotal(){
-      let total = 0;
-      Object.values(items).forEach(i => total += i.price * i.qty);
-      document.getElementById('total').textContent = formatBR(total);
-      return total;
-    }
-
-    function changeQty(key,delta){
-      items[key].qty = Math.max(0, items[key].qty + delta);
-      document.getElementById(key + '-count').textContent = items[key].qty;
-      updateTotal();
-    }
-
-    async function enviarWhatsApp(){
-
-  const nome = document.getElementById('nome').value.trim();
-  const telefone = document.getElementById('telefone').value.trim();
-  const endereco = document.getElementById('endereco').value.trim();
-  const pagamento = document.getElementById('pagamento').value;
-  const entrega = document.getElementById('entrega').value;
-  const obs = document.getElementById('obs').value.trim();
-
-  const total = updateTotal();
-
-  let itens = '';
-
-  Object.values(items).forEach(i => {
-    if(i.qty > 0){
-      itens += `- ${i.qty}x ${i.name} (${formatBR(i.price * i.qty)})\n`;
-    }
-  });
-
-
-  if(!itens){
-    alert('Escolha pelo menos um item do cardápio.');
-    return;
-  }
-
-
-  const msg = [
-"🔥 *NOVO PEDIDO - D&F Lanches* 🔥",
-"",
-`👤 *Nome:* ${nome || '-'}`,
-`📞 *Telefone:* ${telefone || '-'}`,
-`📍 *Endereço:* ${endereco || '-'}`,
-`🚚 *Entrega:* ${entrega}`,
-`💳 *Pagamento:* ${pagamento}`,
-"",
-"🍔 *Itens:*",
-itens,
-"",
-`💰 *Total:* ${formatBR(total)}`,
-"",
-`📝 *Observações:* ${obs || 'Nenhuma'}`,
-"",
-"Obrigado por escolher a D&F Lanches! 🍔🔥"
-].join("\n");
-
-  try {
-
-  await window.fbAddDoc(
-    window.fbCollection(window.db,"pedidos"),
-    {
-      nome: nome,
-      telefone: telefone,
-      endereco: endereco,
-      pagamento: pagamento,
-      entrega: entrega,
-      observacao: obs,
-      itens: itens,
-      total: total,
-      data: new Date()
-    }
-  );
-
-  console.log("Pedido salvo no Firebase!");
-
-} catch(error){
-
-  console.error("Erro Firebase:", error);
-  alert("Erro ao salvar pedido no sistema.");
-
-}
-
-  const numero = '5531991320382';
-
-  const url = `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
-
-  window.open(url, '_blank');
-
-}
-    updateTotal();
   </script>
 </body>
 </html>
